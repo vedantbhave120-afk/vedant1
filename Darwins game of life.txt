@@ -1,0 +1,98 @@
+"Simulation of natural selection from different traits of neeblers"
+import random
+#the various traits and population of neeblers
+small_neebler = 100
+big_neebler = 100
+green_neebler = 50
+generations = 10
+#The surrounding where the habitat of these neeblers is located is 
+#a forest area where there is lots of green and big bushes with many animals
+
+print("Press the Run button several times to get different results")
+
+#model for neeblers chance of survival
+while ((small_neebler <= 100 and small_neebler >= 1) and
+       (big_neebler <= 100 and big_neebler >= 1)):
+    big_neebler_death = random.randint(0, 4)
+    big_neebler -= big_neebler_death
+    
+    small_neebler_death = random.randint(1, 3) 
+    small_neebler -= small_neebler_death 
+    #code to prevent becoming less than 0
+    if small_neebler < 0 or big_neebler < 0:
+        small_neebler = 100
+        big_neebler = 100
+        continue
+#printing a statement for letting you know which variation survived
+if small_neebler != 0 :
+    print("Small neeblers variation survived")
+else:
+    print("Big neebler variation survived")
+print()#print statements like these are for making gaps between text to 
+#make it look clean.
+
+#Reproduction for the selected neebler
+if small_neebler != 0 :
+    survived_neebler = "Small neebler"
+else:
+    survived_neebler = "Big neebler"
+
+print("Reproduction happened between Green neeblers and" + " " + 
+      survived_neebler )
+print()
+if small_neebler != 0:
+    selected_neebler = small_neebler
+else:
+    selected_neebler = big_neebler
+    
+if selected_neebler == 0:
+    selected_neebler += 1
+st = ""  
+
+total_neebler = green_neebler + selected_neebler
+neebler_babies = green_neebler //selected_neebler*selected_neebler - 10
+
+#The number of generations that the neeblers survived for
+for many_years in range(1, generations + 1):
+   # chained if branch to give accurate ordinal suffixes to cardinals 
+    if many_years == 1:
+        st = "st"
+    elif many_years == 2:
+        st = "nd"
+    elif many_years == 3:
+        st = "rd"
+    else:
+        st = "th"
+        
+    print(("Total Number of neeblers for" + " " +
+           str(many_years) +st + " " + "Generation are" ))
+    print(total_neebler - random.randint(5, 11))
+    print()
+    print("Number of baby neeblers produced due to Reproduction are")
+    print(neebler_babies - random.randint(2, 6))
+    print()
+
+print(("After" + " " + str(generations) + " " + 
+       "Generations the neeblers got extinct."))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
